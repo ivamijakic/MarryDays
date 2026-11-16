@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -46,19 +47,20 @@ import com.example.merrydays.ui.theme.MerryDaysTheme
 import java.util.Calendar
 import kotlin.random.Random
 
-// ---------- Palette ----------
-private val bgTop = Color(0xFF0F3324)
-private val bgBottom = Color(0xFF184A33)
-private val doorDarkGreen = Color(0xFF0B2A1C)
-private val doorRed = Color(0xFFA8261A)
-private val ivory = Color(0xFFF6F1E3)
-private val gold = Color(0xFFD4AF6A)
-private val burgundy = Color(0xFF9E2A2B)
-private val darkGreen = Color(0xFF123B29)
+// ---------- Palette (shared with ContentViews.kt) ----------
+val bgTop = Color(0xFF0F3324)
+val bgBottom = Color(0xFF184A33)
+val doorDarkGreen = Color(0xFF0B2A1C)
+val doorRed = Color(0xFFA8261A)
+val ivory = Color(0xFFF6F1E3)
+val gold = Color(0xFFD4AF6A)
+val burgundy = Color(0xFF9E2A2B)
+val darkGreen = Color(0xFF123B29)
 
 /**
  * For testing: pretend it is this day of December.
- * Set to null before release so the real date is used.
+ * Use 24 to unlock every door while you check the content.
+ * Set to null before you give the app to your family.
  */
 private val TEST_DAY: Int? = 8
 
@@ -87,7 +89,6 @@ class MainActivity : ComponentActivity() {
 
 enum class DoorState { LOCKED, AVAILABLE, TODAY, OPENED }
 
-/** Returns 1..24 during December, 0 outside December (everything locked). */
 private fun realCurrentDay(): Int {
     val cal = Calendar.getInstance()
     return if (cal.get(Calendar.MONTH) == Calendar.DECEMBER) {
@@ -96,11 +97,6 @@ private fun realCurrentDay(): Int {
         0
     }
 }
-
-/**
- * Random door colours where no door has the same colour as the door
- * to its left or the door above it.
- */
 private fun generateDoorColors(): List<Color> {
     val palette = listOf(doorDarkGreen, doorRed, ivory)
     val result = mutableListOf<Color>()
@@ -116,8 +112,15 @@ private fun generateDoorColors(): List<Color> {
 @Composable
 fun CalendarScreen() {
 
+    val context = LocalContext.current
+
     var selectedDay by remember { mutableStateOf<Int?>(null) }
-    val openedDays = remember { mutableStateListOf<Int>() }
+    var lockedDay by remember { mutableStateOf<Int?>(null) }
+
+    val openedDays = remember {
+        mutableStateListOf<Int>().apply { addAll(loadOpenedDays(context)) }
+    }
+
     val currentDay = remember { TEST_DAY ?: realCurrentDay() }
     val doorColors = remember { generateDoorColors() }
 
@@ -197,7 +200,17 @@ fun CalendarScreen() {
                         decoration = decorations[index],
                         backgroundColor = doorColors[index],
                         state = state,
-                        onClick = { selectedDay = day }
+                        onClick = {
+                            if (day > currentDay) {
+                                lockedDay = day
+                            } else {
+                                if (day !in openedDays) {
+                                    openedDays.add(day)
+                                    saveOpenedDays(context, openedDays)
+                                }
+                                selectedDay = day
+                            }
+                        }
                     )
                 }
             }
@@ -213,12 +226,19 @@ fun CalendarScreen() {
             )
         }
 
-        // ----- Dialog -----
+        // ----- Full-screen content of an opened door -----
         selectedDay?.let { day ->
-            val isLocked = day > currentDay
+            DoorContentScreen(
+                day = day,
+                content = doorContents.getOrNull(day - 1),
+                onClose = { selectedDay = null }
+            )
+        }
 
+        // ----- "Not yet" dialog for locked doors -----
+        lockedDay?.let { day ->
             AlertDialog(
-                onDismissRequest = { selectedDay = null },
+                onDismissRequest = { lockedDay = null },
                 shape = RoundedCornerShape(20.dp),
                 containerColor = ivory,
                 title = {
@@ -230,24 +250,13 @@ fun CalendarScreen() {
                 },
                 text = {
                     Text(
-                        text = if (isLocked) {
-                            "This door opens on December $day."
-                        } else {
-                            "A little surprise is waiting for you! ♡"
-                        },
+                        text = "This door opens on December $day. Patience! ♡",
                         color = darkGreen.copy(alpha = 0.8f)
                     )
                 },
                 confirmButton = {
-                    TextButton(
-                        onClick = {
-                            if (!isLocked && day !in openedDays) {
-                                openedDays.add(day)
-                            }
-                            selectedDay = null
-                        }
-                    ) {
-                        Text("Close", color = burgundy)
+                    TextButton(onClick = { lockedDay = null }) {
+                        Text("OK", color = burgundy)
                     }
                 }
             )
@@ -268,7 +277,6 @@ fun CalendarDoor(
     val numberColor = if (isLightDoor) darkGreen else ivory
     val decorationColor = if (isLightDoor) darkGreen else gold
 
-    // Locked and opened doors are faded, available doors are at full strength
     val targetAlpha = when (state) {
         DoorState.LOCKED -> 0.3f
         DoorState.OPENED -> 0.6f
@@ -294,7 +302,6 @@ fun CalendarDoor(
             .padding(8.dp)
     ) {
 
-        // Door number (top-left corner)
         Text(
             text = day.toString(),
             color = numberColor,
@@ -304,7 +311,6 @@ fun CalendarDoor(
             modifier = Modifier.align(Alignment.TopStart)
         )
 
-        // Decoration (centre)
         Text(
             text = decoration,
             color = decorationColor,
@@ -312,7 +318,6 @@ fun CalendarDoor(
             modifier = Modifier.align(Alignment.Center)
         )
 
-        // Small gold mark on opened doors (bottom-right corner)
         if (state == DoorState.OPENED) {
             Text(
                 text = "✦",
