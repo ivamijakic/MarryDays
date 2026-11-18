@@ -182,9 +182,7 @@ private fun BodyText(text: String) {
     )
 }
 
-// =====================================================================
 //  ONE VIEW PER CONTENT TYPE
-// =====================================================================
 
 @Composable
 private fun LetterView(letter: Letter) {

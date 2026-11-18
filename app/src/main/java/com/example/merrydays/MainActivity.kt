@@ -46,8 +46,9 @@ import androidx.compose.ui.unit.sp
 import com.example.merrydays.ui.theme.MerryDaysTheme
 import java.util.Calendar
 import kotlin.random.Random
+import androidx.compose.animation.Crossfade
+import androidx.compose.runtime.saveable.rememberSaveable
 
-// ---------- Palette (shared with ContentViews.kt) ----------
 val bgTop = Color(0xFF0F3324)
 val bgBottom = Color(0xFF184A33)
 val doorDarkGreen = Color(0xFF0B2A1C)
@@ -81,7 +82,15 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MerryDaysTheme {
-                CalendarScreen()
+                var showWelcome by rememberSaveable { mutableStateOf(true) }
+
+                Crossfade(targetState = showWelcome, label = "screen") { welcome ->
+                    if (welcome) {
+                        WelcomeScreen(onStart = { showWelcome = false })
+                    } else {
+                        CalendarScreen()
+                    }
+                }
             }
         }
     }
@@ -138,9 +147,8 @@ fun CalendarScreen() {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
-            // ----- Header -----
             Text(
-                text = "24 DAYS OF TREATS",
+                text = "24 DAYS OF MERRY",
                 fontSize = 26.sp,
                 fontFamily = FontFamily.Serif,
                 letterSpacing = 4.sp,
@@ -175,7 +183,6 @@ fun CalendarScreen() {
 
             Spacer(Modifier.height(18.dp))
 
-            // ----- The 24 doors -----
             LazyVerticalGrid(
                 columns = GridCells.Fixed(COLUMNS),
                 modifier = Modifier
