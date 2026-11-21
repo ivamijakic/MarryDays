@@ -174,15 +174,17 @@ val doorContents: List<DoorContent> = listOf(
 
     // ---- Day 7 ----
     Video(
-        title = "Fireside time",
-        description = "A little message for you.",
+        title = "Winter memories",
+        description = "A little moment from our ski trip to Jahorina." +
+        "Warning: it may make you want to go back.",
         videoName = "day_07_video"
     ),
 
     // ---- Day 8 ----
     Challenge(
-        title = "Today's mission",
-        task = "Learn one new Christmas song and sing it out loud. Bonus points if someone hears you."
+        title = "Memory lane",
+        task = "Dig up your favourite Christmas memory and share it with the family. " +
+                "Bonus points for photos, funny details or making someone laugh until they cry."
     ),
 
     // ---- Day 9 ----
@@ -194,16 +196,18 @@ val doorContents: List<DoorContent> = listOf(
 
     // ---- Day 10 ----
     Photo(
-        title = "A favourite memory",
-        imageName = "day_01_photo",
-        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
-                "one of my favorite Christmas memories"
+        title = "Our favorite people",
+        imageName = "day_10_photo",
+        caption = "Christmas has a way of bringing us all to the same table, " +
+                "in person or in our hearts. " +
+                "This is what Christmas is really about! \uD83D\uDC9B"
     ),
 
     // ---- Day 11 ----
     Challenge(
-        title = "Today's mission",
-        task = "Learn one new Christmas song and sing it out loud. Bonus points if someone hears you."
+        title = "Gratitude list",
+        task = "Write down three things you are grateful for this year. " +
+                "Keep it small or go big, whatever comes to mind."
     ),
 
     // ---- Day 12 ----
@@ -220,6 +224,36 @@ val doorContents: List<DoorContent> = listOf(
                 question = "What colour are traditional holly berries?",
                 options = listOf("Blue", "Red", "Yellow", "White"),
                 correctIndex = 1
+            ),
+            QuizQuestion(
+                question = "What is the name of Kristoff's reindeer in the film \"Frozen\"?",
+                options = listOf("Olaf", "Hans", "Marshmallow", "Sven"),
+                correctIndex = 3,
+                explanation = "Sven is Kristoff's loyal reindeer friend."
+            ),
+            QuizQuestion(
+                question = "What do reindeer mostly eat in winter?",
+                options = listOf("Lichen", "Carrots", "Hay", "Fish"),
+                correctIndex = 0,
+                explanation = "Reindeer dig through the snow to find lichen, a moss-like growth that is their main winter food."
+            ),
+            QuizQuestion(
+                question = "What colour do reindeer eyes change to in winter?",
+                options = listOf("Red", "Blue", "Green", "Purple"),
+                correctIndex = 1,
+                explanation = "Their eyes shift from golden in summer to blue in winter, which helps them see in the dark months."
+            ),
+            QuizQuestion(
+                question = "Which reindeer are more likely to still have their antlers at Christmas?",
+                options = listOf("Females", "Adult males", "Neither", "Only baby reindeer"),
+                correctIndex = 0,
+                explanation = "Adult males usually shed their antlers in late autumn or early winter, but females keep theirs through the winter. So Santa's antlered team is probably all female!"
+            ),
+            QuizQuestion(
+                question = "In North America, wild reindeer are usually called what?",
+                options = listOf("Elk", "Moose", "Bison", "Caribou"),
+                correctIndex = 3,
+                explanation = "Reindeer and caribou are the same species. Europeans say reindeer, North Americans say caribou."
             )
         )
     ),
@@ -239,19 +273,18 @@ val doorContents: List<DoorContent> = listOf(
     ),
 
     // ---- Day 15 ----
-    Playlist(
-        title = "Family favourites",
-        description = "The songs that sound like Christmas at our house.",
-        url = "https://open.spotify.com/search/classic%20christmas",
-        platform = "Spotify"
+    Challenge(
+        title = "Joke battle",
+        task = "Find a Christmas or winter joke and tell it to someone, " +
+                "then ask them to tell you one back. The funniest one wins."
     ),
 
     // ---- Day 16 ----
     Photo(
-        title = "A favourite memory",
-        imageName = "day_01_photo",
-        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
-                "one of my favorite Christmas memories"
+        title = "Squished by love",
+        imageName = "day_16_photo",
+        caption = "Christmas number two for me, and I had already worked out " +
+                "that a big sister is the comfiest thing under the tree."
     ),
 
     // ---- Day 17 ----
@@ -263,22 +296,25 @@ val doorContents: List<DoorContent> = listOf(
 
     // ---- Day 18 ----
     Video(
-        title = "Fireside time",
-        description = "A little message for you.",
-        videoName = "day_07_video"
+        title = "Graceful as a snowflake",
+        description = "Some people ski. Some people tumble with style. " +
+                "Press play for a masterclass in the second one.",
+        videoName = "day_18_video"
     ),
 
     // ---- Day 19 ----
     Photo(
-        title = "Look how we've grown",
+        title = "Snow much style",
         imageName = "day_19_photo",
-        caption = "Add a funny old photo here."
+        caption = "Maja and the tallest snowman of winter 2005"
     ),
 
     // ---- Day 20 ----
     Challenge(
-        title = "Today's mission",
-        task = "Write down three things that made you smile this year."
+        title = "Then and now",
+        task = "Find an old family photo and recreate it as closely as you can, " +
+                "with the same poses and the same faces. " +
+                "Share the before and after with the family."
     ),
 
     // ---- Day 21 ----
@@ -310,26 +346,37 @@ val doorContents: List<DoorContent> = listOf(
 
     // ---- Day 22 ----
     Photo(
-        title = "A favourite memory",
-        imageName = "day_01_photo",
-        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
-                "one of my favorite Christmas memories"
+        title = "Throwback to our first Christmas together",
+        imageName = "day_22_photo",
+        caption = "My very first Christmas! ❤\uFE0F\n" +
+                "\n" +
+                "A little throwback to where my Christmas memories began. " +
+                "Looking at this photo now, it's lovely to think of all the " +
+                "Christmases we've shared since then and all the memories still " +
+                "waiting to be made."
     ),
 
     // ---- Day 23 ----
     Video(
-        title = "Fireside time",
-        description = "A little message for you.",
-        videoName = "day_07_video"
+        title = "Ice Time\uFE0F",
+        description = "A little Christmas fun, lots of laughter, and a few questionable" +
+                " skating skills! One more lovely memory of us spending time together. " +
+                "Couldn't ask for better company this Christmas Eve.",
+        videoName = "day_23_video"
     ),
 
     // ---- Day 24 ----
     Photo(
-        title = "A favourite memory",
-        imageName = "day_01_photo",
-        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
-                "one of my favorite Christmas memories"
-    ),
+        title = "It's almost Christmas time!",
+        imageName = "day_24_photo",
+        caption = "Merry Christmas Eve, my favorite people! ❤️\n" +
+                "\n" +
+                "We’ve officially reached the final door of our Advent calendar, and I found the perfect photo to close out the countdown—little me, dressed as an angel. 😇\n" +
+                "\n" +
+                "Putting these memories together has been my favorite gift to make this year. Thank you for the laughter, the love, and a lifetime of moments worth reliving. I'm so grateful to have you all.\n" +
+                "\n" +
+                "Wishing you the coziest Christmas Eve tonight and the happiest Christmas tomorrow. Love you all so much! ❤️\n",
+    )
 )
 
 
