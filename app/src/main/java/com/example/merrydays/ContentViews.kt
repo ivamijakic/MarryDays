@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.Image
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -47,6 +48,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
+import android.widget.MediaController
+import android.widget.VideoView
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.viewinterop.AndroidView
 
 private val correctGreen = Color(0xFF2E7D4F)
 
@@ -124,11 +129,7 @@ fun DoorContentScreen(
 
                     when (content) {
                         is Photo -> PhotoView(content)
-                        is Video -> LinkView(
-                            description = content.description,
-                            buttonText = "▶  Watch video",
-                            url = content.url
-                        )
+                        is Video -> VideoPlayerView(content)
                         is Playlist -> LinkView(
                             description = content.description,
                             buttonText = "♫  Open in ${content.platform}",
@@ -242,6 +243,58 @@ private fun LinkView(description: String, buttonText: String, url: String) {
     BodyText(description)
     Spacer(Modifier.height(22.dp))
     CalendarButton(text = buttonText, onClick = { openLink(context, url) })
+}
+
+@Composable
+private fun VideoPlayerView(video: Video) {
+    val context = LocalContext.current
+
+    // Looks the video up by its file name in res/raw
+    val resId = remember(video.videoName) {
+        @Suppress("Discouraged")
+        context.resources.getIdentifier(video.videoName, "raw", context.packageName)
+    }
+
+    BodyText(video.description)
+    Spacer(Modifier.height(18.dp))
+
+    if (resId != 0) {
+        AndroidView(
+            factory = { ctx ->
+                VideoView(ctx).apply {
+                    setVideoURI(Uri.parse("android.resource://${ctx.packageName}/$resId"))
+                    val controller = MediaController(ctx)
+                    controller.setAnchorView(this)
+                    setMediaController(controller)
+                    seekTo(1) // shows the first frame as a preview
+                }
+            },
+            onRelease = { it.stopPlayback() },
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(video.aspectRatio)
+                .clip(RoundedCornerShape(14.dp))
+        )
+    } else {
+        // Shown until you add the real video
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(darkGreen.copy(alpha = 0.08f))
+                .border(1.dp, gold, RoundedCornerShape(14.dp))
+                .padding(16.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "🎬\nAdd a video named\n\"${video.videoName}\"\nto res/raw",
+                color = darkGreen.copy(alpha = 0.7f),
+                textAlign = TextAlign.Center,
+                fontSize = 14.sp
+            )
+        }
+    }
 }
 
 @Composable
