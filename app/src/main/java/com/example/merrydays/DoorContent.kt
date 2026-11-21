@@ -260,16 +260,17 @@ val doorContents: List<DoorContent> = listOf(
 
     // ---- Day 13 ----
     Photo(
-        title = "A favourite memory",
-        imageName = "day_01_photo",
-        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
-                "one of my favorite Christmas memories"
+        title = "Santa's Helper!",
+        imageName = "day_13_photo",
+        caption = "Breaking news: Santa’s favorite elf actually lives in our house.\n" +
+                "\n" +
+                "Still waiting on my presents, though. 😂❤️\n",
     ),
     // ---- Day 14 ----
-    Video(
-        title = "Fireside time",
-        description = "A little message for you.",
-        videoName = "day_07_video"
+    Joke(
+        title = "Today's giggle",
+        setup = "Why is it getting harder to buy Advent calendars?",
+        punchline = "Their days are numbered."
     ),
 
     // ---- Day 15 ----
