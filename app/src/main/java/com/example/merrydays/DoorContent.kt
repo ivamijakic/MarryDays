@@ -3,21 +3,12 @@ package com.example.merrydays
 import android.content.Context
 import androidx.core.content.edit
 
-// =====================================================================
+
 //  CONTENT TYPES
-//  Every door holds one of these. Add new types here (and a matching
-//  view in ContentViews.kt) if you think of more fun things.
-// =====================================================================
 
 sealed interface DoorContent {
     val title: String
 }
-
-data class Letter(
-    override val title: String,
-    val message: String,
-    val from: String
-) : DoorContent
 
 /**
  * A photo. Put the image file in app/src/main/res/drawable/ and write its
@@ -68,29 +59,21 @@ data class Challenge(
 ) : DoorContent
 
 
-// =====================================================================
-//  THE 24 DOORS
-//  Edit this list: the first entry is door 1, the last is door 24.
-//  Everything below is sample content, so replace it with your own!
-// =====================================================================
-
 val doorContents: List<DoorContent> = listOf(
 
     // ---- Day 1 ----
-    Letter(
-        title = "Welcome!",
-        message = "Welcome to our family advent calendar!\n\n" +
-                "Every day until Christmas there is a new door to open, with a " +
-                "little surprise behind it: letters, photos, songs, quizzes and more.\n\n" +
-                "Take a moment each day, make a warm drink, and enjoy it.",
-        from = "With love"
+    Photo(
+        title = "A favourite memory",
+        imageName = "day_01_photo",
+        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
+                "one of my favorite Christmas memories"
     ),
 
     // ---- Day 2 ----
     Joke(
         title = "Today's giggle",
-        setup = "What do you call a snowman with a six-pack?",
-        punchline = "An abdominal snowman!"
+        setup = "What do you call Santa when he stops moving?",
+        punchline = "Santa Pause!"
     ),
 
     // ---- Day 3 ----
@@ -148,24 +131,23 @@ val doorContents: List<DoorContent> = listOf(
     // ---- Day 8 ----
     Joke(
         title = "Today's giggle",
-        setup = "Why did the Christmas tree go to the barber?",
-        punchline = "It needed to be trimmed!"
+        setup = "Why did Santa's helper see the doctor?",
+        punchline = "Because he had low elf-esteem!"
     ),
 
     // ---- Day 9 ----
     Joke(
-        title = "Today's giggle",
-        setup = "Why did the Christmas tree go to the barber?",
-        punchline = "It needed to be trimmed!"
+        title = "Today's giggle (dad joke edition)",
+        setup = "I bought my wife a fridge for Christmas.",
+        punchline = "I can't wait to see her face light up when she opens it."
     ),
 
     // ---- Day 10 ----
-    Letter(
-        title = "A little note",
-        message = "I hope your day is going well.\n\n" +
-                "Whatever is on your to-do list today, remember to slow down and " +
-                "enjoy something small: a song, a walk, a piece of chocolate.",
-        from = "Thinking of you"
+    Photo(
+        title = "A favourite memory",
+        imageName = "day_01_photo",
+        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
+                "one of my favorite Christmas memories"
     ),
 
     // ---- Day 11 ----
@@ -215,26 +197,25 @@ val doorContents: List<DoorContent> = listOf(
     ),
 
     // ---- Day 16 ----
-    Letter(
-        title = "Something I'm grateful for",
-        message = "This year I'm especially grateful for the small moments: " +
-                "long phone calls, shared meals and silly jokes.\n\n" +
-                "Thank you for being part of them.",
-        from = "Love"
+    Photo(
+        title = "A favourite memory",
+        imageName = "day_01_photo",
+        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
+                "one of my favorite Christmas memories"
     ),
 
     // ---- Day 17 ----
     Joke(
         title = "Today's giggle",
-        setup = "What does Santa say when he walks into a room?",
-        punchline = "Ho ho hold on, where's the cookie?"
+        setup = "What did one snowman say to the other?",
+        punchline = "Do you smell carrots?"
     ),
 
     // ---- Day 18 ----
     Joke(
         title = "Today's giggle",
-        setup = "What does Santa say when he walks into a room?",
-        punchline = "Ho ho hold on, where's the cookie?"
+        setup = "Why did Santa go to music school?",
+        punchline = "To improve his wrapping skills!"
     ),
 
     // ---- Day 19 ----
@@ -293,19 +274,16 @@ val doorContents: List<DoorContent> = listOf(
     ),
 
     // ---- Day 24 ----
-    Letter(
-        title = "Merry Christmas!",
-        message = "You made it to the last door!\n\n" +
-                "Thank you for opening every one of them with me. " +
-                "I hope this Christmas is full of warmth, laughter and good food.\n\n" +
-                "See you at the table.",
-        from = "Merry Christmas, with all my love"
-    )
+    Photo(
+        title = "A favourite memory",
+        imageName = "day_01_photo",
+        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
+                "one of my favorite Christmas memories"
+    ),
 )
 
-// =====================================================================
+
 //  REMEMBERING WHICH DOORS WERE OPENED (survives closing the app)
-// =====================================================================
 
 private const val PREFS_NAME = "merry_days"
 private const val KEY_OPENED = "opened_days"

@@ -114,8 +114,8 @@ fun WelcomeScreen(onStart: () -> Unit) {
             Text(
                 text = WELCOME_EYEBROW,
                 color = gold,
-                fontSize = 12.sp,
-                letterSpacing = 4.sp,
+                fontSize = 11.sp,
+                letterSpacing = 2.sp,
                 textAlign = TextAlign.Center
             )
 
@@ -125,8 +125,9 @@ fun WelcomeScreen(onStart: () -> Unit) {
                 text = WELCOME_TITLE,
                 color = ivory,
                 fontFamily = FontFamily.Serif,
-                fontSize = 40.sp,
-                letterSpacing = 6.sp,
+                fontSize = 34.sp,
+                lineHeight = 44.sp,
+                letterSpacing = 3.sp,
                 textAlign = TextAlign.Center
             )
 
