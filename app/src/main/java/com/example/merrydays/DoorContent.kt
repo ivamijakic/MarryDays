@@ -24,7 +24,8 @@ data class Photo(
 data class Video(
     override val title: String,
     val description: String,
-    val url: String
+    val videoName: String,
+    val aspectRatio: Float = 16f / 9f
 ) : DoorContent
 
 data class Playlist(
@@ -61,12 +62,13 @@ data class Challenge(
 
 val doorContents: List<DoorContent> = listOf(
 
-    // ---- Day 1 ----
+    // ---- Day 1  ----
     Photo(
-        title = "A favourite memory",
+        title = "An early Christmas memory",
         imageName = "day_01_photo",
-        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
-                "one of my favorite Christmas memories"
+        caption = "Welcome to our family advent calendar! " +
+                "Every journey starts somewhere, and ours starts with this photo. " +
+                "Can you remember when it was taken?"
     ),
 
     // ---- Day 2 ----
@@ -77,13 +79,6 @@ val doorContents: List<DoorContent> = listOf(
     ),
 
     // ---- Day 3 ----
-    Photo(
-        title = "A favourite memory",
-        imageName = "day_03_photo",
-        caption = "Add your own family photo and write a caption here."
-    ),
-
-    // ---- Day 4 ----
     Quiz(
         title = "Christmas trivia",
         questions = listOf(
@@ -99,40 +94,95 @@ val doorContents: List<DoorContent> = listOf(
                 correctIndex = 1
             ),
             QuizQuestion(
-                question = "How many gifts are given in total in \"The Twelve Days of Christmas\"?",
-                options = listOf("78", "144", "364", "12"),
-                correctIndex = 2,
-                explanation = "1 + 2 + ... + 12 gifts per day adds up to 78, but with all the repeats it's 364!"
+                question = "What do many families in Japan traditionally eat on Christmas?",
+                options = listOf("Sushi", "Pizza", "Roast turkey", "Fried chicken"),
+                correctIndex = 3,
+                explanation = "A famous fried chicken advertising campaign in the 1970s turned it into a Christmas tradition."
+            ),
+            QuizQuestion(
+                question = "In Charles Dickens' \"A Christmas Carol\", who is Scrooge's old business partner who returns as a ghost?",
+                options = listOf("Bob Cratchit", "Jacob Marley", "Mr. Fezziwig", "Tiny Tim"),
+                correctIndex = 1,
+                explanation = "Jacob Marley's ghost warns Scrooge that three spirits will visit him."
+            ),
+            QuizQuestion(
+                question = "In which country is Santa Claus Village, right on the Arctic Circle?",
+                options = listOf("Finland", "Norway", "Sweden", "Iceland"),
+                correctIndex = 0,
+                explanation = "Santa Claus Village is in Rovaniemi, in Finnish Lapland, and you can visit it all year round."
             )
         )
     ),
 
+    // ---- Day 4 ----
+    Photo(
+        title = "Before my time",
+        imageName = "day_04_photo",
+        caption = "Christmas without me. " +
+                "Surprisingly, they still looked happy."
+    ),
+
     // ---- Day 5 ----
     Playlist(
-        title = "Cosy Christmas songs",
+        title = "Alexa play \"It's beginning to look a lot like Christmas\"",
         description = "Put this on while you decorate, cook or wrap presents.",
-        url = "https://open.spotify.com/search/christmas",
-        platform = "Spotify"
+        url = "https://music.youtube.com/playlist?list=PLVaVpzBQzZAs&si=KM5zYey3i0K-q4HM&drli=1",
+        platform = "Youtube Music"
     ),
 
     // ---- Day 6 ----
-    Challenge(
-        title = "Today's mission",
-        task = "Send a Christmas message to someone you haven't talked to in a while."
+    Quiz(
+        title = "Saint Nicholas quiz",
+        questions = listOf(
+            QuizQuestion(
+                question = "Where was Nicholas a bishop?",
+                options = listOf("Rome, Italy", "Athens, Greece", "Myra, in present-day Turkey", "Bethlehem"),
+                correctIndex = 2,
+                explanation = "He lived in the 4th century and was the Bishop of Myra, a town in what is now Turkey."
+            ),
+            QuizQuestion(
+                question = "What do children traditionally put out on the evening of December 5, hoping to find treats in the morning?",
+                options = listOf("A plate of cookies", "A Christmas tree", "A candle in the window", "Their boots or shoes"),
+                correctIndex = 3,
+                explanation = "Children clean their boots or shoes and leave them by the door or window for Saint Nicholas to fill."
+            ),
+            QuizQuestion(
+                question = "According to legend, how did Nicholas secretly help a poor family with three daughters?",
+                options = listOf(
+                    "He gave them his house",
+                    "He threw bags of gold coins through their window",
+                    "He taught them to farm",
+                    "He baked them bread every day"
+                ),
+                correctIndex = 1,
+                explanation = "The story says the coins landed in shoes or stockings drying by the fire, which is where the custom of filling them comes from."
+            ),
+            QuizQuestion(
+                question = "Which of these groups is Saint Nicholas the patron saint of?",
+                options = listOf("Astronomers", "Children", "Gardeners", "Painters"),
+                correctIndex = 1,
+                explanation = "He is the patron saint of children, and also of sailors."
+            ),
+            QuizQuestion(
+                question = "In Alpine countries, which scary figure traditionally accompanies Saint Nicholas?",
+                options = listOf("The Grinch", "Krampus", "Jack Frost", "Rudolph"),
+                correctIndex = 1,
+                explanation = "Krampus is a horned creature said to scare naughty children, while Saint Nicholas rewards the good ones."
+            )
+        )
     ),
 
     // ---- Day 7 ----
     Video(
         title = "Fireside time",
-        description = "A cosy video to watch with a hot chocolate.",
-        url = "https://www.youtube.com/results?search_query=christmas+fireplace"
+        description = "A little message for you.",
+        videoName = "day_07_video"
     ),
 
     // ---- Day 8 ----
-    Joke(
-        title = "Today's giggle",
-        setup = "Why did Santa's helper see the doctor?",
-        punchline = "Because he had low elf-esteem!"
+    Challenge(
+        title = "Today's mission",
+        task = "Learn one new Christmas song and sing it out loud. Bonus points if someone hears you."
     ),
 
     // ---- Day 9 ----
@@ -151,10 +201,9 @@ val doorContents: List<DoorContent> = listOf(
     ),
 
     // ---- Day 11 ----
-    Photo(
-        title = "Throwback",
-        imageName = "day_11_photo",
-        caption = "Another memory from the family album."
+    Challenge(
+        title = "Today's mission",
+        task = "Learn one new Christmas song and sing it out loud. Bonus points if someone hears you."
     ),
 
     // ---- Day 12 ----
@@ -176,16 +225,17 @@ val doorContents: List<DoorContent> = listOf(
     ),
 
     // ---- Day 13 ----
-    Challenge(
-        title = "Today's mission",
-        task = "Learn one new Christmas song and sing it out loud. Bonus points if someone hears you."
+    Photo(
+        title = "A favourite memory",
+        imageName = "day_01_photo",
+        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
+                "one of my favorite Christmas memories"
     ),
-
     // ---- Day 14 ----
     Video(
-        title = "Movie night idea",
-        description = "A short festive clip to get you in the mood.",
-        url = "https://www.youtube.com/results?search_query=christmas+short+film"
+        title = "Fireside time",
+        description = "A little message for you.",
+        videoName = "day_07_video"
     ),
 
     // ---- Day 15 ----
@@ -212,10 +262,10 @@ val doorContents: List<DoorContent> = listOf(
     ),
 
     // ---- Day 18 ----
-    Joke(
-        title = "Today's giggle",
-        setup = "Why did Santa go to music school?",
-        punchline = "To improve his wrapping skills!"
+    Video(
+        title = "Fireside time",
+        description = "A little message for you.",
+        videoName = "day_07_video"
     ),
 
     // ---- Day 19 ----
@@ -259,18 +309,18 @@ val doorContents: List<DoorContent> = listOf(
     ),
 
     // ---- Day 22 ----
-    Video(
-        title = "A little warmth",
-        description = "Something to watch while you wrap the last presents.",
-        url = "https://www.youtube.com/results?search_query=christmas+carols"
+    Photo(
+        title = "A favourite memory",
+        imageName = "day_01_photo",
+        caption = "Welcome to our family advent calendar! To start of this magic journey here's " +
+                "one of my favorite Christmas memories"
     ),
 
     // ---- Day 23 ----
-    Playlist(
-        title = "Christmas Eve eve",
-        description = "A calm playlist for the evening before the big day.",
-        url = "https://open.spotify.com/search/calm%20christmas",
-        platform = "Spotify"
+    Video(
+        title = "Fireside time",
+        description = "A little message for you.",
+        videoName = "day_07_video"
     ),
 
     // ---- Day 24 ----

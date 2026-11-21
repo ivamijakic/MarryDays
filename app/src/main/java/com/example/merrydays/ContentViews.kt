@@ -123,7 +123,6 @@ fun DoorContentScreen(
                     Spacer(Modifier.height(18.dp))
 
                     when (content) {
-                        is Letter -> LetterView(content)
                         is Photo -> PhotoView(content)
                         is Video -> LinkView(
                             description = content.description,
@@ -184,26 +183,6 @@ private fun BodyText(text: String) {
 
 //  ONE VIEW PER CONTENT TYPE
 
-@Composable
-private fun LetterView(letter: Letter) {
-    Text(
-        text = letter.message,
-        color = darkGreen.copy(alpha = 0.9f),
-        fontFamily = FontFamily.Serif,
-        fontSize = 18.sp,
-        lineHeight = 28.sp
-    )
-    Spacer(Modifier.height(20.dp))
-    Text(
-        text = "— ${letter.from}",
-        color = burgundy,
-        fontFamily = FontFamily.Serif,
-        fontStyle = FontStyle.Italic,
-        fontSize = 17.sp,
-        modifier = Modifier.fillMaxWidth(),
-        textAlign = TextAlign.End
-    )
-}
 
 @Composable
 private fun PhotoView(photo: Photo) {

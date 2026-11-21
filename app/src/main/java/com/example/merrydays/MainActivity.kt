@@ -63,7 +63,7 @@ val darkGreen = Color(0xFF123B29)
  * Use 24 to unlock every door while you check the content.
  * Set to null before you give the app to your family.
  */
-private val TEST_DAY: Int? = 8
+private val TEST_DAY: Int? = 24
 
 private const val COLUMNS = 4
 
