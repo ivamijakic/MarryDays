@@ -52,6 +52,18 @@ import android.widget.MediaController
 import android.widget.VideoView
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.viewinterop.AndroidView
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import android.media.MediaMetadataRetriever
 
 private val correctGreen = Color(0xFF2E7D4F)
 
@@ -188,6 +200,7 @@ private fun BodyText(text: String) {
 @Composable
 private fun PhotoView(photo: Photo) {
     val context = LocalContext.current
+    var enlarged by rememberSaveable { mutableStateOf(false) }
 
     // Looks the picture up by its file name in res/drawable
     val resId = remember(photo.imageName) {
@@ -203,7 +216,22 @@ private fun PhotoView(photo: Photo) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(14.dp))
+                .clickable { enlarged = true }
         )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = "Tap the photo to enlarge",
+            color = darkGreen.copy(alpha = 0.5f),
+            fontSize = 12.sp
+        )
+
+        if (enlarged) {
+            FullScreenImageDialog(
+                resId = resId,
+                description = photo.caption,
+                onDismiss = { enlarged = false }
+            )
+        }
     } else {
         // Shown until you add the real picture
         Box(
@@ -235,6 +263,72 @@ private fun PhotoView(photo: Photo) {
     )
 }
 
+@Composable
+private fun FullScreenImageDialog(
+    resId: Int,
+    description: String,
+    onDismiss: () -> Unit
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        var scale by remember { mutableStateOf(1f) }
+        var offset by remember { mutableStateOf(Offset.Zero) }
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black)
+                // Pinch to zoom and drag
+                .pointerInput(Unit) {
+                    detectTransformGestures { _, pan, zoom, _ ->
+                        scale = (scale * zoom).coerceIn(1f, 5f)
+                        offset = if (scale == 1f) Offset.Zero else offset + pan
+                    }
+                }
+                // Double tap to zoom in or out
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onDoubleTap = {
+                            if (scale > 1f) {
+                                scale = 1f
+                                offset = Offset.Zero
+                            } else {
+                                scale = 2.5f
+                            }
+                        }
+                    )
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(resId),
+                contentDescription = description,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .graphicsLayer {
+                        scaleX = scale
+                        scaleY = scale
+                        translationX = offset.x
+                        translationY = offset.y
+                    }
+            )
+
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .systemBarsPadding()
+                    .padding(8.dp)
+            ) {
+                Text("Close ✕", color = Color.White)
+            }
+        }
+    }
+}
+
 /** Used for both videos and playlists: a description and a button that opens the link. */
 @Composable
 private fun LinkView(description: String, buttonText: String, url: String) {
@@ -248,6 +342,10 @@ private fun LinkView(description: String, buttonText: String, url: String) {
 @Composable
 private fun VideoPlayerView(video: Video) {
     val context = LocalContext.current
+    var fullScreen by rememberSaveable { mutableStateOf(false) }
+
+    // Remembers the small player so we can pause it when going full screen
+    val inlineRef = remember { arrayOfNulls<VideoView>(1) }
 
     // Looks the video up by its file name in res/raw
     val resId = remember(video.videoName) {
@@ -255,26 +353,79 @@ private fun VideoPlayerView(video: Video) {
         context.resources.getIdentifier(video.videoName, "raw", context.packageName)
     }
 
+    // Reads the real shape of the video (width / height)
+    val ratio = remember(resId) {
+        if (resId == 0) {
+            video.aspectRatio
+        } else {
+            try {
+                val retriever = MediaMetadataRetriever()
+                val afd = context.resources.openRawResourceFd(resId)
+                retriever.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                afd.close()
+
+                val w = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)
+                    ?.toFloatOrNull()
+                val h = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
+                    ?.toFloatOrNull()
+                val rotation = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION)
+                    ?.toIntOrNull() ?: 0
+                retriever.release()
+
+                if (w != null && h != null && w > 0f && h > 0f) {
+                    // Phone videos filmed upright are stored rotated
+                    if (rotation == 90 || rotation == 270) h / w else w / h
+                } else {
+                    video.aspectRatio
+                }
+            } catch (e: Exception) {
+                video.aspectRatio
+            }
+        }
+    }
+
     BodyText(video.description)
     Spacer(Modifier.height(18.dp))
 
     if (resId != 0) {
-        AndroidView(
-            factory = { ctx ->
-                VideoView(ctx).apply {
-                    setVideoURI(Uri.parse("android.resource://${ctx.packageName}/$resId"))
-                    val controller = MediaController(ctx)
-                    controller.setAnchorView(this)
-                    setMediaController(controller)
-                    seekTo(1) // shows the first frame as a preview
-                }
-            },
-            onRelease = { it.stopPlayback() },
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(video.aspectRatio)
-                .clip(RoundedCornerShape(14.dp))
+        // Upright videos are shown narrower so they don't become too tall
+        val widthFraction = if (ratio < 1f) 0.65f else 1f
+
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
+            AndroidView(
+                factory = { ctx ->
+                    VideoView(ctx).apply {
+                        setVideoURI(Uri.parse("android.resource://${ctx.packageName}/$resId"))
+                        val controller = MediaController(ctx)
+                        controller.setAnchorView(this)
+                        setMediaController(controller)
+                        seekTo(1) // shows the first frame as a preview
+                        inlineRef[0] = this
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth(widthFraction)
+                    .aspectRatio(ratio)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(Color.Black)
+            )
+        }
+
+        Spacer(Modifier.height(14.dp))
+        CalendarButton(
+            text = "⛶  Full screen",
+            onClick = {
+                inlineRef[0]?.pause()
+                fullScreen = true
+            }
         )
+
+        if (fullScreen) {
+            FullScreenVideoDialog(resId = resId, onDismiss = { fullScreen = false })
+        }
     } else {
         // Shown until you add the real video
         Box(
@@ -297,6 +448,53 @@ private fun VideoPlayerView(video: Video) {
     }
 }
 
+@Composable
+private fun FullScreenVideoDialog(resId: Int, onDismiss: () -> Unit) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black)
+        ) {
+            AndroidView(
+                factory = { ctx ->
+                    val player = VideoView(ctx).apply {
+                        setVideoURI(Uri.parse("android.resource://${ctx.packageName}/$resId"))
+                        val controller = MediaController(ctx)
+                        controller.setAnchorView(this)
+                        setMediaController(controller)
+                        setOnPreparedListener { start() }
+                    }
+                    // The frame keeps the video centred on the screen
+                    FrameLayout(ctx).apply {
+                        addView(
+                            player,
+                            FrameLayout.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                Gravity.CENTER
+                            )
+                        )
+                    }
+                },
+                modifier = Modifier.fillMaxSize()
+            )
+
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .systemBarsPadding()
+                    .padding(8.dp)
+            ) {
+                Text("Close ✕", color = Color.White)
+            }
+        }
+    }
+}
 @Composable
 private fun JokeView(joke: Joke) {
     var revealed by remember { mutableStateOf(false) }

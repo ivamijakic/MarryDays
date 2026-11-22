@@ -10,11 +10,6 @@ sealed interface DoorContent {
     val title: String
 }
 
-/**
- * A photo. Put the image file in app/src/main/res/drawable/ and write its
- * file name WITHOUT the extension, e.g. "day_03_photo" for day_03_photo.jpg.
- * File names must be lowercase, with only letters, numbers and underscores.
- */
 data class Photo(
     override val title: String,
     val imageName: String,
@@ -66,7 +61,7 @@ val doorContents: List<DoorContent> = listOf(
     Photo(
         title = "An early Christmas memory",
         imageName = "day_01_photo",
-        caption = "Welcome to our family advent calendar! " +
+        caption = "Welcome to our family advent calendar! \n" +
                 "Every journey starts somewhere, and ours starts with this photo. " +
                 "Can you remember when it was taken?"
     ),
@@ -175,7 +170,7 @@ val doorContents: List<DoorContent> = listOf(
     // ---- Day 7 ----
     Video(
         title = "Winter memories",
-        description = "A little moment from our ski trip to Jahorina." +
+        description = "A little moment from our ski trip to Jahorina. \n" +
         "Warning: it may make you want to go back.",
         videoName = "day_07_video"
     ),
@@ -183,7 +178,7 @@ val doorContents: List<DoorContent> = listOf(
     // ---- Day 8 ----
     Challenge(
         title = "Memory lane",
-        task = "Dig up your favourite Christmas memory and share it with the family. " +
+        task = "Dig up your favourite Christmas memory and share it with the family. \n" +
                 "Bonus points for photos, funny details or making someone laugh until they cry."
     ),
 
@@ -370,7 +365,7 @@ val doorContents: List<DoorContent> = listOf(
     Photo(
         title = "It's almost Christmas time!",
         imageName = "day_24_photo",
-        caption = "Merry Christmas Eve, my favorite people! ❤️\n" +
+        caption = "Merry Christmas Eve! ❤️\n" +
                 "\n" +
                 "We’ve officially reached the final door of our Advent calendar, and I found the perfect photo to close out the countdown—little me, dressed as an angel. 😇\n" +
                 "\n" +
