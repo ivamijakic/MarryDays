@@ -61,9 +61,10 @@ val doorContents: List<DoorContent> = listOf(
     Photo(
         title = "An early Christmas memory",
         imageName = "day_01_photo",
-        caption = "Welcome to our family advent calendar! \n" +
-                "Every journey starts somewhere, and ours starts with this photo. " +
-                "Can you remember when it was taken?"
+        caption = "Welcome to the first day of our advent calendar! \n" +
+                "Every day until Christmas, there's a new door to open and a new surprise behind it. " +
+                "To start the journey, here's a look back at a Christmas from long ago. " +
+                "See you tomorrow!"
     ),
 
     // ---- Day 2 ----
