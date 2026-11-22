@@ -98,12 +98,17 @@ class MainActivity : ComponentActivity() {
 
 enum class DoorState { LOCKED, AVAILABLE, TODAY, OPENED }
 
+private const val ADVENT_YEAR = 2026
+
 private fun realCurrentDay(): Int {
     val cal = Calendar.getInstance()
-    return if (cal.get(Calendar.MONTH) == Calendar.DECEMBER) {
-        cal.get(Calendar.DAY_OF_MONTH).coerceAtMost(24)
-    } else {
-        0
+    val year = cal.get(Calendar.YEAR)
+
+    return when {
+        year < ADVENT_YEAR -> 0
+        year > ADVENT_YEAR -> 25
+        cal.get(Calendar.MONTH) < Calendar.DECEMBER -> 0
+        else -> cal.get(Calendar.DAY_OF_MONTH).coerceAtMost(25)
     }
 }
 private fun generateDoorColors(): List<Color> {
