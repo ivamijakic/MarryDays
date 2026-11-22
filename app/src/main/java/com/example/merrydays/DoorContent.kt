@@ -61,8 +61,8 @@ val doorContents: List<DoorContent> = listOf(
     Photo(
         title = "An early Christmas memory",
         imageName = "day_01_photo",
-        caption = "Welcome to the first day of our advent calendar! \n" +
-                "Every day until Christmas, there's a new door to open and a new surprise behind it. " +
+        caption = "Welcome to the first day of our advent calendar!✨ \n" +
+                "\nEvery day until Christmas, there's a new door to open and a new surprise behind it. " +
                 "To start the journey, here's a look back at a Christmas from long ago. " +
                 "See you tomorrow!"
     ),
@@ -347,7 +347,6 @@ val doorContents: List<DoorContent> = listOf(
         imageName = "day_22_photo",
         caption = "My very first Christmas! ❤\uFE0F\n" +
                 "\n" +
-                "A little throwback to where my Christmas memories began. " +
                 "Looking at this photo now, it's lovely to think of all the " +
                 "Christmases we've shared since then and all the memories still " +
                 "waiting to be made."
@@ -357,8 +356,7 @@ val doorContents: List<DoorContent> = listOf(
     Video(
         title = "Ice Time\uFE0F",
         description = "A little Christmas fun, lots of laughter, and a few questionable" +
-                " skating skills! One more lovely memory of us spending time together. " +
-                "Couldn't ask for better company this Christmas Eve.",
+                " skating skills!",
         videoName = "day_23_video"
     ),
 
